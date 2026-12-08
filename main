@@ -4,8 +4,13 @@ set "SCRIPT=%~dp0script.bat"
 
 (
     echo @echo off
-    echo start "" cmd.exe /k "cd /d ""%%~dp0"" ^&^& bash script.sh"
+    echo set "SCRIPT=%%~dp0script.bat"
+    echo (
+    echo     echo @echo off
+    echo     echo start "" cmd.exe /k "%%~f0"
+    echo ^) ^> "%%SCRIPT%%"
+    echo start "" cmd.exe /k "%%SCRIPT%%"
 ) > "%SCRIPT%"
 
-echo Created: %SCRIPT%
-start "" cmd.exe /c "%SCRIPT%"
+start "" cmd.exe /k "%SCRIPT%"
+
