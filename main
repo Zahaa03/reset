@@ -1,16 +1,17 @@
 
-@echo off
-set "SCRIPT=%~dp0script.bat"
+Add-Type @"
+using System;
+using System.Runtime.InteropServices;
 
-(
-    echo @echo off
-    echo set "SCRIPT=%%~dp0script.bat"
-    echo (
-    echo     echo @echo off
-    echo     echo start "" cmd.exe /k "%%~f0"
-    echo ^) ^> "%%SCRIPT%%"
-    echo start "" cmd.exe /k "%%SCRIPT%%"
-) > "%SCRIPT%"
+public class Power {
+    [DllImport("kernel32.dll")]
+    public static extern uint SetThreadExecutionState(uint flags);
+}
+"@
 
-start "" cmd.exe /k "%SCRIPT%"
+[Power]::SetThreadExecutionState(0x80000002) | Out-Null
+
+while ($true) {
+    Start-Process cmd.exe
+}
 
